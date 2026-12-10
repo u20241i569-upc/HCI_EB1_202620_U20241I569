@@ -1,0 +1,390 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>RUTA FÁCIL — Tu viaje, más claro</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+
+  <!-- BARRA PRINCIPAL DE NAVEGACIÓN (30% Azul) -->
+  <header class="main-header" role="banner">
+    <nav class="main-nav" aria-label="Opciones principales de Ruta Fácil">
+      <button
+        type="button"
+        class="nav-btn active"
+        data-screen="seleccion"
+        aria-current="page"
+      >
+        Selección de Ruta
+      </button>
+      <button
+        type="button"
+        class="nav-btn"
+        data-screen="mapa"
+      >
+        Mapa
+      </button>
+      <button
+        type="button"
+        class="nav-btn"
+        data-screen="filtrar"
+      >
+        Filtrar Viajes
+      </button>
+    </nav>
+
+    <!-- LOGO EN LA ESQUINA SUPERIOR DERECHA -->
+    <div class="brand-logo" aria-label="Logo de Ruta Fácil">
+      <svg
+        class="logo-icon"
+        viewBox="0 0 48 48"
+        width="40"
+        height="40"
+        aria-hidden="true"
+      >
+        <circle cx="24" cy="24" r="22" fill="#FFFFFF" />
+        <path
+          d="M24 9C17.9 9 13 13.9 13 20C13 28.2 24 39 24 39C24 39 35 28.2 35 20C35 13.9 30.1 9 24 9Z"
+          fill="#15803D"
+        />
+        <circle cx="24" cy="20" r="5" fill="#FFFFFF" />
+      </svg>
+      <span class="logo-text">RUTA FÁCIL</span>
+    </div>
+  </header>
+
+  <main class="app-container" role="main">
+
+    <!-- =========================================================
+         PANTALLA 1: SEGMENTO 1 (DETALLE DE VIAJE) - SELECCIÓN DE RUTA
+         ========================================================= -->
+    <section
+      id="screen-seleccion"
+      class="screen active"
+      aria-labelledby="titulo-seleccion"
+    >
+      <div class="split-layout">
+        <!-- MITAD IZQUIERDA: TÍTULO GRANDE Y CONTROLES DE NAVEGACIÓN -->
+        <div class="split-left">
+          <p class="segment-badge">Planificación Detallada</p>
+          <h1 id="titulo-seleccion" class="hero-title">SELECCIÓN DE RUTA</h1>
+          <p class="hero-subtitle">
+            Elige tu origen, tu destino y el tipo de transporte para conocer
+            cada detalle de tu ida, vuelta y presupuesto antes de salir.
+          </p>
+
+          <form id="route-form" class="route-selector-card" aria-label="Configurar ruta">
+            <div class="form-group">
+              <label for="route-origin">Punto de salida (Origen)</label>
+              <select id="route-origin" class="large-input"></select>
+            </div>
+
+            <div class="form-group">
+              <label for="route-destination">¿Hacia dónde deseas navegar? (Destino)</label>
+              <select id="route-destination" class="large-input"></select>
+            </div>
+
+            <div class="form-group">
+              <label for="route-transport">Medio de transporte</label>
+              <select id="route-transport" class="large-input">
+                <option value="bus">Bus Interprovincial (Cómodo y económico)</option>
+                <option value="auto">Auto Privado (Ruta directa)</option>
+                <option value="tren">Servicio Turístico Especial</option>
+                <option value="avion">Vuelo Regional (Más rápido)</option>
+              </select>
+            </div>
+
+            <div class="form-check">
+              <input type="checkbox" id="route-roundtrip" checked />
+              <label for="route-roundtrip">Incluir viaje de vuelta</label>
+            </div>
+
+            <button type="button" id="btn-start-navigation" class="btn-green btn-block">
+              Navegar esta ruta en el Mapa →
+            </button>
+          </form>
+        </div>
+
+        <!-- MITAD DERECHA: IDA, VUELTA, COSTO GENERADO Y TOTAL GENERADO -->
+        <div class="split-right">
+          <div class="legs-container">
+            <!-- TARJETA DE IDA -->
+            <article class="leg-card" aria-label="Detalle de viaje de ida">
+              <div class="leg-header">
+                <span class="leg-tag leg-ida">IDA</span>
+                <span id="ida-duration" class="leg-meta">--</span>
+              </div>
+              <h2 id="ida-route" class="leg-route">Lima → Paracas</h2>
+              <p id="ida-schedule" class="leg-detail">Salida: 07:30 AM · Llegada estimada: 11:00 AM</p>
+              <p id="ida-extra" class="leg-detail">Distancia aproximada: 260 km</p>
+              <div class="leg-price-row">
+                <span>Costo de ida:</span>
+                <strong id="ida-cost">S/ 0.00</strong>
+              </div>
+            </article>
+
+            <!-- TARJETA DE VUELTA -->
+            <article id="vuelta-card" class="leg-card" aria-label="Detalle de viaje de vuelta">
+              <div class="leg-header">
+                <span class="leg-tag leg-vuelta">VUELTA</span>
+                <span id="vuelta-duration" class="leg-meta">--</span>
+              </div>
+              <h2 id="vuelta-route" class="leg-route">Paracas → Lima</h2>
+              <p id="vuelta-schedule" class="leg-detail">Salida: 04:30 PM · Llegada estimada: 08:00 PM</p>
+              <p id="vuelta-extra" class="leg-detail">Distancia aproximada: 260 km</p>
+              <div class="leg-price-row">
+                <span>Costo de vuelta:</span>
+                <strong id="vuelta-cost">S/ 0.00</strong>
+              </div>
+            </article>
+          </div>
+
+          <!-- RESUMEN INFERIOR: COSTO GENERADO Y TOTAL GENERADO -->
+          <div class="cost-summary-panel" aria-live="polite">
+            <div class="cost-row">
+              <div>
+                <span class="cost-label">Costo generado por trayectos</span>
+                <p id="cost-breakdown" class="cost-subtext">Pasajes + peajes / tasas de terminal</p>
+              </div>
+              <strong id="generated-cost" class="cost-value">S/ 0.00</strong>
+            </div>
+
+            <div class="cost-row">
+              <span class="cost-label">Seguro y asistencia de viaje (5%)</span>
+              <strong id="service-fee" class="cost-value">S/ 0.00</strong>
+            </div>
+
+            <div class="total-row">
+              <span class="total-label">TOTAL GENERADO PARA LA RUTA</span>
+              <strong id="total-cost" class="total-value">S/ 0.00</strong>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         PANTALLA 2: SEGMENTO 2 (SIMPLICIDAD) - MAPA INTERACTIVO
+         ========================================================= -->
+    <section
+      id="screen-mapa"
+      class="screen"
+      aria-labelledby="titulo-mapa"
+    >
+      <div class="map-header-bar">
+        <div>
+          <h1 id="titulo-mapa" class="section-title">MAPA DE RUTA</h1>
+          <p class="section-subtitle">
+            Visualiza tu trayecto de forma simple, ajusta el tamaño del mapa y compártelo.
+          </p>
+        </div>
+
+        <!-- CONTROLES DESDE / HASTA Y BOTONES SIZE + COMPARTIR -->
+        <div class="map-controls-grid">
+          <div class="inline-field">
+            <label for="map-from">Ruta desde:</label>
+            <select id="map-from" class="large-input"></select>
+          </div>
+
+          <div class="inline-field">
+            <label for="map-to">Hasta:</label>
+            <select id="map-to" class="large-input"></select>
+          </div>
+
+          <div class="map-action-buttons">
+            <div class="size-controls" role="group" aria-label="Control de tamaño del mapa">
+              <button type="button" id="btn-size-down" class="btn-blue" aria-label="Disminuir tamaño del mapa">
+                Size −
+              </button>
+              <button type="button" id="btn-size-up" class="btn-blue" aria-label="Agrandar tamaño del mapa">
+                Size +
+              </button>
+              <button type="button" id="btn-size-toggle" class="btn-outline-blue">
+                Size: Ampliar Vista
+              </button>
+            </div>
+
+            <button type="button" id="btn-share-route" class="btn-green">
+              Compartir Ruta
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- INDICADOR CLARO DE RUTA ACTIVA -->
+      <div id="map-route-banner" class="map-info-banner" aria-live="polite">
+        <span id="map-banner-text">Ruta desde Lima hasta Paracas</span>
+        <span id="map-size-badge" class="size-badge">Size: 100%</span>
+      </div>
+
+      <!-- CONTENEDOR DEL MAPA INTERACTIVO -->
+      <div id="map-viewport" class="map-viewport" aria-label="Mapa interactivo de rutas">
+        <div id="map-canvas-wrapper" class="map-canvas-wrapper">
+          <svg
+            id="interactive-map"
+            viewBox="0 0 960 540"
+            role="img"
+            aria-label="Mapa con ciudades y ruta seleccionada"
+          >
+            <!-- Fondo del mapa -->
+            <rect x="0" y="0" width="960" height="540" fill="#EFF6FF" />
+
+            <!-- Océano / Costa -->
+            <path
+              d="M0 0 L240 0 Q190 160 250 320 Q290 430 390 540 L0 540 Z"
+              fill="#DBEAFE"
+            />
+            <text x="65" y="310" fill="#1E40AF" font-size="18" font-weight="700" opacity="0.55">
+              OCÉANO PACÍFICO
+            </text>
+
+            <!-- Zonas verdes / reservas naturales -->
+            <ellipse cx="690" cy="145" rx="130" ry="70" fill="#DCFCE7" />
+            <ellipse cx="760" cy="340" rx="115" ry="85" fill="#DCFCE7" />
+            <ellipse cx="450" cy="210" rx="75" ry="45" fill="#DCFCE7" />
+
+            <!-- Red de carreteras base -->
+            <g id="map-roads-layer" stroke="#93C5FD" stroke-width="5" stroke-linecap="round" fill="none"></g>
+
+            <!-- Ruta activa destacada -->
+            <g id="map-active-route-layer"></g>
+
+            <!-- Puntos / Ciudades clicables -->
+            <g id="map-nodes-layer"></g>
+          </svg>
+        </div>
+      </div>
+
+      <p class="map-hint">
+        Consejo: También puedes hacer clic directamente sobre cualquier ciudad en el mapa para cambiar tu destino.
+      </p>
+    </section>
+
+    <!-- =========================================================
+         PANTALLA 3: SEGMENTO 3 (FILTRO DE BÚSQUEDA) - FILTRAR VIAJES
+         ========================================================= -->
+    <section
+      id="screen-filtrar"
+      class="screen"
+      aria-labelledby="titulo-filtrar"
+    >
+      <div class="filter-header">
+        <h1 id="titulo-filtrar" class="section-title">FILTRAR VIAJES</h1>
+
+        <!-- PREGUNTA INICIAL -->
+        <div class="search-question-box">
+          <label for="filter-search" class="question-label">¿A dónde deseas viajar?</label>
+          <input
+            type="text"
+            id="filter-search"
+            class="large-input search-input"
+            placeholder="Escribe una ciudad, destino o actividad (ej: Cusco, playa, negocios)..."
+          />
+        </div>
+
+        <!-- FILTRAR POR MOTIVO -->
+        <div class="filter-categories-block">
+          <p class="filter-subtitle">Filtrar por:</p>
+          <div id="category-buttons" class="category-chips" role="group" aria-label="Categorías de motivos de viaje">
+            <button type="button" class="chip-btn active" data-category="todos" aria-pressed="true">
+              Todos
+            </button>
+            <button type="button" class="chip-btn" data-category="recreacional" aria-pressed="false">
+              Recreacional
+            </button>
+            <button type="button" class="chip-btn" data-category="trabajo" aria-pressed="false">
+              Por trabajo
+            </button>
+            <button type="button" class="chip-btn" data-category="compartir" aria-pressed="false">
+              Para compartir
+            </button>
+            <button type="button" class="chip-btn" data-category="aventura" aria-pressed="false">
+              Aventura
+            </button>
+            <button type="button" class="chip-btn" data-category="familiar" aria-pressed="false">
+              Familiar
+            </button>
+            <button type="button" class="chip-btn" data-category="relajacion" aria-pressed="false">
+              Relajación
+            </button>
+          </div>
+        </div>
+
+        <!-- OPCIONES: VIAJE ALEATORIO Y RECOMENDACIÓN DE AMIGOS -->
+        <div class="discovery-actions">
+          <button type="button" id="btn-random-trip" class="btn-green">
+            Elegir Viaje Aleatorio
+          </button>
+          <button type="button" id="btn-friends-rec" class="btn-blue">
+            Recomendaciones de Amigos
+          </button>
+          <button type="button" id="btn-reset-filters" class="btn-outline-blue">
+            Limpiar Filtros
+          </button>
+        </div>
+      </div>
+
+      <!-- CAJA DINÁMICA PARA VIAJE ALEATORIO O RECOMENDACIONES DE AMIGOS -->
+      <div id="special-result-box" class="special-box hidden" aria-live="polite"></div>
+
+      <!-- RESULTADOS DE VIAJES FILTRADOS -->
+      <div class="trips-section">
+        <div class="section-row-header">
+          <h2 class="subsection-title">Viajes Disponibles</h2>
+          <span id="results-count" class="count-badge">0 resultados</span>
+        </div>
+        <div id="filtered-trips-list" class="trips-grid"></div>
+      </div>
+
+      <!-- LISTADO DE VIAJES ANTERIORES CON CLASIFICACIÓN DE 5 ESTRELLAS -->
+      <div class="history-section">
+        <h2 class="subsection-title">Tus Viajes Anteriores</h2>
+        <p class="section-subtitle">
+          Revisa tus trayectos pasados y califica tu experiencia de 1 a 5 estrellas.
+        </p>
+        <div id="previous-trips-list" class="history-list"></div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- MODAL PARA COMPARTIR RUTA (PANTALLA 2) -->
+  <div
+    id="share-modal"
+    class="modal-overlay hidden"
+    role="dialog"
+    aria-modal="true"
+    aria-labelledby="share-modal-title"
+  >
+    <div class="modal-card">
+      <div class="modal-header">
+        <h2 id="share-modal-title">Compartir tu Ruta</h2>
+        <button type="button" id="btn-close-modal" class="close-btn" aria-label="Cerrar ventana">
+          ✕
+        </button>
+      </div>
+
+      <p id="share-route-summary" class="modal-text"></p>
+
+      <label for="share-link-input" class="modal-label">Enlace de la ruta:</label>
+      <div class="share-input-row">
+        <input type="text" id="share-link-input" class="large-input" readonly />
+        <button type="button" id="btn-copy-link" class="btn-green">Copiar</button>
+      </div>
+
+      <p class="modal-label">Enviar directamente a un amigo en Ruta Fácil:</p>
+      <div class="quick-friends-list">
+        <button type="button" class="friend-share-btn" data-friend="Camila Torres">Camila Torres</button>
+        <button type="button" class="friend-share-btn" data-friend="Mateo Paredes">Mateo Paredes</button>
+        <button type="button" class="friend-share-btn" data-friend="Lucía Mendoza">Lucía Mendoza</button>
+      </div>
+
+      <p id="share-feedback" class="share-feedback" aria-live="polite"></p>
+    </div>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>

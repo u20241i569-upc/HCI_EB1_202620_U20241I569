@@ -1,0 +1,955 @@
+/* =========================================================
+   RUTA FÁCIL — ESTILOS PRINCIPALES
+   Regla de color: 60% Blanco | 30% Azul | 10% Verde
+   Enfoque: Alta legibilidad, tipografía clara y alto contraste
+   ========================================================= */
+
+:root {
+  /* 60% BLANCO */
+  --color-white: #ffffff;
+  --color-surface: #f8fafc;
+  --color-border: #cbd5e1;
+
+  /* 30% AZUL */
+  --color-blue-dark: #1e3a8a;
+  --color-blue-main: #1d4ed8;
+  --color-blue-light: #dbeafe;
+  --color-blue-soft: #eff6ff;
+
+  /* 10% VERDE */
+  --color-green-main: #15803d;
+  --color-green-hover: #166534;
+  --color-green-light: #dcfce7;
+
+  /* TEXTO DE ALTO CONTRASTE */
+  --color-text: #0f172a;
+  --color-text-muted: #334155;
+  --color-star: #d97706;
+
+  /* TIPOGRAFÍA ACCESIBLE */
+  --font-main: "Verdana", "Segoe UI", system-ui, -apple-system, sans-serif;
+  --radius-md: 12px;
+  --radius-lg: 18px;
+  --shadow-sm: 0 4px 12px rgba(15, 23, 42, 0.08);
+  --shadow-md: 0 10px 24px rgba(15, 23, 42, 0.12);
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  font-family: var(--font-main);
+  font-size: 18px; /* Tamaño amplio para facilitar lectura */
+  line-height: 1.65;
+  letter-spacing: 0.015em;
+  background-color: var(--color-white);
+  color: var(--color-text);
+  min-height: 100vh;
+}
+
+/* Foco visible de alta accesibilidad */
+button:focus-visible,
+select:focus-visible,
+input:focus-visible {
+  outline: 4px solid var(--color-green-main);
+  outline-offset: 2px;
+}
+
+/* =========================================================
+   BARRA PRINCIPAL DE NAVEGACIÓN
+   ========================================================= */
+
+.main-header {
+  background-color: var(--color-blue-dark);
+  color: var(--color-white);
+  padding: 16px 32px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+  flex-wrap: wrap;
+  border-bottom: 5px solid var(--color-green-main);
+  position: sticky;
+  top: 0;
+  z-index: 100;
+}
+
+.main-nav {
+  display: flex;
+  gap: 14px;
+  flex-wrap: wrap;
+}
+
+.nav-btn {
+  background-color: rgba(255, 255, 255, 0.14);
+  color: var(--color-white);
+  border: 2px solid transparent;
+  padding: 12px 22px;
+  font-family: inherit;
+  font-size: 1.05rem;
+  font-weight: 700;
+  border-radius: var(--radius-md);
+  cursor: pointer;
+  transition: background-color 0.2s ease, transform 0.15s ease;
+}
+
+.nav-btn:hover {
+  background-color: rgba(255, 255, 255, 0.26);
+}
+
+.nav-btn.active {
+  background-color: var(--color-white);
+  color: var(--color-blue-dark);
+  border-color: var(--color-green-main);
+}
+
+/* LOGO EN LA ESQUINA SUPERIOR DERECHA */
+.brand-logo {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-left: auto;
+  padding: 6px 14px;
+  background-color: rgba(255, 255, 255, 0.1);
+  border-radius: var(--radius-md);
+}
+
+.logo-text {
+  font-size: 1.45rem;
+  font-weight: 800;
+  letter-spacing: 0.06em;
+  color: var(--color-white);
+}
+
+/* =========================================================
+   CONTENEDOR Y PANTALLAS
+   ========================================================= */
+
+.app-container {
+  max-width: 1440px;
+  margin: 0 auto;
+  padding: 28px 32px 56px;
+  background-color: var(--color-white);
+}
+
+.screen {
+  display: none;
+}
+
+.screen.active {
+  display: block;
+  animation: fadeIn 0.25s ease;
+}
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(6px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* =========================================================
+   COMPONENTES REUTILIZABLES (BOTONES E INPUTS)
+   ========================================================= */
+
+.large-input {
+  width: 100%;
+  padding: 14px 16px;
+  font-family: inherit;
+  font-size: 1.05rem;
+  color: var(--color-text);
+  background-color: var(--color-white);
+  border: 2px solid var(--color-blue-main);
+  border-radius: var(--radius-md);
+}
+
+.btn-green,
+.btn-blue,
+.btn-outline-blue {
+  font-family: inherit;
+  font-size: 1.05rem;
+  font-weight: 700;
+  padding: 14px 22px;
+  border-radius: var(--radius-md);
+  cursor: pointer;
+  border: 2px solid transparent;
+  transition: background-color 0.2s ease, transform 0.15s ease;
+}
+
+.btn-green {
+  background-color: var(--color-green-main);
+  color: var(--color-white);
+}
+
+.btn-green:hover {
+  background-color: var(--color-green-hover);
+}
+
+.btn-blue {
+  background-color: var(--color-blue-main);
+  color: var(--color-white);
+}
+
+.btn-blue:hover {
+  background-color: var(--color-blue-dark);
+}
+
+.btn-outline-blue {
+  background-color: var(--color-white);
+  color: var(--color-blue-dark);
+  border-color: var(--color-blue-main);
+}
+
+.btn-outline-blue:hover {
+  background-color: var(--color-blue-soft);
+}
+
+.btn-block {
+  width: 100%;
+}
+
+.section-title {
+  font-size: 2.2rem;
+  font-weight: 800;
+  color: var(--color-blue-dark);
+  margin-bottom: 6px;
+}
+
+.subsection-title {
+  font-size: 1.55rem;
+  font-weight: 800;
+  color: var(--color-blue-dark);
+}
+
+.section-subtitle {
+  color: var(--color-text-muted);
+  font-size: 1.05rem;
+  margin-bottom: 20px;
+}
+
+/* =========================================================
+   PANTALLA 1: SELECCIÓN DE RUTA (MITAD Y MITAD)
+   ========================================================= */
+
+.split-layout {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 28px;
+  align-items: stretch;
+  min-height: calc(100vh - 150px);
+}
+
+/* Mitad izquierda con título grande debajo de la barra principal */
+.split-left {
+  background-color: var(--color-blue-main);
+  color: var(--color-white);
+  padding: 36px;
+  border-radius: var(--radius-lg);
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  box-shadow: var(--shadow-md);
+}
+
+.segment-badge {
+  display: inline-block;
+  align-self: flex-start;
+  background-color: var(--color-green-main);
+  color: var(--color-white);
+  padding: 6px 14px;
+  border-radius: 999px;
+  font-size: 0.9rem;
+  font-weight: 700;
+  margin-bottom: 16px;
+}
+
+.hero-title {
+  font-size: clamp(2.4rem, 4.2vw, 3.6rem);
+  font-weight: 900;
+  line-height: 1.12;
+  letter-spacing: 0.02em;
+  margin-bottom: 16px;
+}
+
+.hero-subtitle {
+  font-size: 1.1rem;
+  color: var(--color-blue-light);
+  margin-bottom: 28px;
+}
+
+.route-selector-card {
+  background-color: var(--color-white);
+  color: var(--color-text);
+  padding: 24px;
+  border-radius: var(--radius-md);
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+}
+
+.form-group label {
+  display: block;
+  font-weight: 700;
+  color: var(--color-blue-dark);
+  margin-bottom: 8px;
+}
+
+.form-check {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  font-weight: 700;
+}
+
+.form-check input[type="checkbox"] {
+  width: 24px;
+  height: 24px;
+  accent-color: var(--color-green-main);
+  cursor: pointer;
+}
+
+/* Mitad derecha: Ida, Vuelta, Costo Generado y Total Generado */
+.split-right {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 20px;
+}
+
+.legs-container {
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+}
+
+.leg-card {
+  background-color: var(--color-white);
+  border: 2px solid var(--color-blue-light);
+  border-left: 8px solid var(--color-blue-main);
+  border-radius: var(--radius-lg);
+  padding: 22px 24px;
+  box-shadow: var(--shadow-sm);
+}
+
+.leg-card.disabled-leg {
+  opacity: 0.55;
+  border-left-color: var(--color-border);
+  background-color: var(--color-surface);
+}
+
+.leg-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 10px;
+}
+
+.leg-tag {
+  font-size: 0.95rem;
+  font-weight: 800;
+  padding: 6px 14px;
+  border-radius: 8px;
+  color: var(--color-white);
+}
+
+.leg-ida {
+  background-color: var(--color-blue-main);
+}
+
+.leg-vuelta {
+  background-color: var(--color-blue-dark);
+}
+
+.leg-meta {
+  font-weight: 700;
+  color: var(--color-blue-dark);
+}
+
+.leg-route {
+  font-size: 1.5rem;
+  color: var(--color-text);
+  margin-bottom: 8px;
+}
+
+.leg-detail {
+  color: var(--color-text-muted);
+  font-size: 1rem;
+  margin-bottom: 4px;
+}
+
+.leg-price-row {
+  margin-top: 14px;
+  padding-top: 12px;
+  border-top: 2px dashed var(--color-border);
+  display: flex;
+  justify-content: space-between;
+  font-size: 1.15rem;
+}
+
+.cost-summary-panel {
+  background-color: var(--color-surface);
+  border: 3px solid var(--color-blue-main);
+  border-radius: var(--radius-lg);
+  padding: 24px;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.cost-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 16px;
+}
+
+.cost-label {
+  font-weight: 700;
+  font-size: 1.1rem;
+}
+
+.cost-subtext {
+  font-size: 0.92rem;
+  color: var(--color-text-muted);
+}
+
+.cost-value {
+  font-size: 1.25rem;
+  color: var(--color-blue-dark);
+  white-space: nowrap;
+}
+
+.total-row {
+  margin-top: 6px;
+  padding: 18px 20px;
+  background-color: var(--color-green-light);
+  border: 2px solid var(--color-green-main);
+  border-radius: var(--radius-md);
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 16px;
+}
+
+.total-label {
+  font-weight: 800;
+  color: var(--color-green-hover);
+  font-size: 1.1rem;
+}
+
+.total-value {
+  font-size: 1.8rem;
+  font-weight: 900;
+  color: var(--color-green-hover);
+  white-space: nowrap;
+}
+
+/* =========================================================
+   PANTALLA 2: MAPA INTERACTIVO (SIMPLICIDAD)
+   ========================================================= */
+
+.map-header-bar {
+  background-color: var(--color-white);
+  border: 2px solid var(--color-blue-light);
+  border-radius: var(--radius-lg);
+  padding: 24px;
+  margin-bottom: 18px;
+  box-shadow: var(--shadow-sm);
+}
+
+.map-controls-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr auto;
+  gap: 16px;
+  align-items: end;
+}
+
+.inline-field label {
+  display: block;
+  font-weight: 700;
+  color: var(--color-blue-dark);
+  margin-bottom: 6px;
+}
+
+.map-action-buttons {
+  display: flex;
+  gap: 12px;
+  flex-wrap: wrap;
+  align-items: center;
+}
+
+.size-controls {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.map-info-banner {
+  background-color: var(--color-blue-dark);
+  color: var(--color-white);
+  padding: 14px 22px;
+  border-radius: var(--radius-md);
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-bottom: 16px;
+  font-weight: 700;
+  font-size: 1.1rem;
+}
+
+.size-badge {
+  background-color: var(--color-green-main);
+  color: var(--color-white);
+  padding: 6px 14px;
+  border-radius: 999px;
+  font-size: 0.95rem;
+}
+
+.map-viewport {
+  width: 100%;
+  height: 520px;
+  overflow: auto;
+  border: 3px solid var(--color-blue-main);
+  border-radius: var(--radius-lg);
+  background-color: var(--color-blue-soft);
+  box-shadow: var(--shadow-md);
+  transition: height 0.3s ease;
+}
+
+.map-viewport.expanded {
+  height: 760px;
+}
+
+.map-canvas-wrapper {
+  width: 100%;
+  min-height: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transform-origin: top left;
+  transition: transform 0.25s ease;
+}
+
+#interactive-map {
+  width: 100%;
+  height: auto;
+  display: block;
+}
+
+.map-node {
+  cursor: pointer;
+}
+
+.map-node circle {
+  transition: r 0.2s ease;
+}
+
+.map-node:hover circle.city-dot {
+  stroke-width: 5;
+}
+
+.map-hint {
+  margin-top: 12px;
+  color: var(--color-text-muted);
+  font-size: 0.98rem;
+}
+
+/* =========================================================
+   PANTALLA 3: FILTRAR VIAJES
+   ========================================================= */
+
+.filter-header {
+  background-color: var(--color-surface);
+  border: 2px solid var(--color-blue-light);
+  border-radius: var(--radius-lg);
+  padding: 28px;
+  margin-bottom: 28px;
+}
+
+.search-question-box {
+  margin: 18px 0 24px;
+}
+
+.question-label {
+  display: block;
+  font-size: 1.4rem;
+  font-weight: 800;
+  color: var(--color-blue-dark);
+  margin-bottom: 10px;
+}
+
+.search-input {
+  font-size: 1.15rem;
+  padding: 16px 20px;
+}
+
+.filter-subtitle {
+  font-weight: 800;
+  color: var(--color-text);
+  font-size: 1.15rem;
+  margin-bottom: 12px;
+}
+
+.category-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-bottom: 24px;
+}
+
+.chip-btn {
+  background-color: var(--color-white);
+  color: var(--color-blue-dark);
+  border: 2px solid var(--color-blue-main);
+  padding: 10px 20px;
+  border-radius: 999px;
+  font-family: inherit;
+  font-size: 1rem;
+  font-weight: 700;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.chip-btn:hover {
+  background-color: var(--color-blue-soft);
+}
+
+.chip-btn.active {
+  background-color: var(--color-blue-main);
+  color: var(--color-white);
+}
+
+.discovery-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 14px;
+}
+
+/* Caja de viaje aleatorio o recomendación de amigos */
+.special-box {
+  background-color: var(--color-green-light);
+  border: 3px solid var(--color-green-main);
+  border-radius: var(--radius-lg);
+  padding: 24px;
+  margin-bottom: 28px;
+}
+
+.special-box.hidden {
+  display: none;
+}
+
+.special-box h3 {
+  color: var(--color-green-hover);
+  font-size: 1.4rem;
+  margin-bottom: 10px;
+}
+
+.friend-rec-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  gap: 16px;
+  margin-top: 14px;
+}
+
+.friend-rec-card {
+  background-color: var(--color-white);
+  border: 2px solid var(--color-blue-light);
+  border-radius: var(--radius-md);
+  padding: 18px;
+}
+
+.friend-rec-card strong {
+  color: var(--color-blue-dark);
+}
+
+/* Grilla de viajes filtrados */
+.trips-section {
+  margin-bottom: 40px;
+}
+
+.section-row-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 18px;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.count-badge {
+  background-color: var(--color-blue-light);
+  color: var(--color-blue-dark);
+  font-weight: 800;
+  padding: 6px 14px;
+  border-radius: 999px;
+}
+
+.trips-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(310px, 1fr));
+  gap: 20px;
+}
+
+.trip-card {
+  background-color: var(--color-white);
+  border: 2px solid var(--color-border);
+  border-top: 6px solid var(--color-blue-main);
+  border-radius: var(--radius-lg);
+  padding: 22px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 14px;
+  box-shadow: var(--shadow-sm);
+}
+
+.trip-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.trip-tag {
+  background-color: var(--color-blue-soft);
+  color: var(--color-blue-dark);
+  font-size: 0.88rem;
+  font-weight: 700;
+  padding: 4px 12px;
+  border-radius: 999px;
+  text-transform: capitalize;
+}
+
+.trip-card h3 {
+  font-size: 1.35rem;
+  color: var(--color-blue-dark);
+}
+
+.trip-card-footer {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  padding-top: 12px;
+  border-top: 2px solid var(--color-surface);
+}
+
+.trip-price {
+  font-size: 1.2rem;
+  font-weight: 800;
+  color: var(--color-green-main);
+}
+
+/* Listado de viajes anteriores con 5 estrellas */
+.history-section {
+  background-color: var(--color-surface);
+  border: 2px solid var(--color-blue-light);
+  border-radius: var(--radius-lg);
+  padding: 28px;
+}
+
+.history-list {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.history-item {
+  background-color: var(--color-white);
+  border: 2px solid var(--color-border);
+  border-radius: var(--radius-md);
+  padding: 20px 24px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 16px;
+}
+
+.history-info h3 {
+  font-size: 1.25rem;
+  color: var(--color-blue-dark);
+  margin-bottom: 4px;
+}
+
+.history-meta {
+  color: var(--color-text-muted);
+  font-size: 0.98rem;
+}
+
+.star-rating-box {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 4px;
+}
+
+.stars-row {
+  display: flex;
+  gap: 6px;
+}
+
+.star-btn {
+  background: transparent;
+  border: none;
+  font-size: 2rem;
+  line-height: 1;
+  cursor: pointer;
+  color: #cbd5e1;
+  padding: 2px;
+  transition: transform 0.15s ease;
+}
+
+.star-btn.filled {
+  color: var(--color-star);
+}
+
+.star-btn:hover {
+  transform: scale(1.15);
+}
+
+.rating-label {
+  font-size: 0.95rem;
+  font-weight: 700;
+  color: var(--color-blue-dark);
+}
+
+/* =========================================================
+   MODAL COMPARTIR RUTA
+   ========================================================= */
+
+.modal-overlay {
+  position: fixed;
+  inset: 0;
+  background-color: rgba(15, 23, 42, 0.65);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+  z-index: 200;
+}
+
+.modal-overlay.hidden {
+  display: none;
+}
+
+.modal-card {
+  background-color: var(--color-white);
+  border: 3px solid var(--color-blue-main);
+  border-radius: var(--radius-lg);
+  max-width: 560px;
+  width: 100%;
+  padding: 28px;
+  box-shadow: var(--shadow-md);
+}
+
+.modal-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 14px;
+}
+
+.modal-header h2 {
+  color: var(--color-blue-dark);
+}
+
+.close-btn {
+  background-color: var(--color-blue-soft);
+  color: var(--color-blue-dark);
+  border: 2px solid var(--color-blue-main);
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  font-size: 1.2rem;
+  font-weight: 800;
+  cursor: pointer;
+}
+
+.modal-text {
+  margin-bottom: 18px;
+  font-weight: 700;
+  color: var(--color-text);
+}
+
+.modal-label {
+  display: block;
+  font-weight: 700;
+  color: var(--color-blue-dark);
+  margin: 14px 0 8px;
+}
+
+.share-input-row {
+  display: flex;
+  gap: 10px;
+}
+
+.quick-friends-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.friend-share-btn {
+  background-color: var(--color-blue-soft);
+  color: var(--color-blue-dark);
+  border: 2px solid var(--color-blue-main);
+  padding: 10px 16px;
+  border-radius: var(--radius-md);
+  font-family: inherit;
+  font-size: 1rem;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.friend-share-btn:hover {
+  background-color: var(--color-blue-main);
+  color: var(--color-white);
+}
+
+.share-feedback {
+  margin-top: 16px;
+  font-weight: 800;
+  color: var(--color-green-main);
+  min-height: 28px;
+}
+
+/* =========================================================
+   DISEÑO RESPONSIVO
+   ========================================================= */
+
+@media (max-width: 1024px) {
+  .split-layout {
+    grid-template-columns: 1fr;
+  }
+
+  .map-controls-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 680px) {
+  .main-header {
+    padding: 14px 18px;
+  }
+
+  .app-container {
+    padding: 20px 16px 40px;
+  }
+
+  .split-left {
+    padding: 24px;
+  }
+
+  .star-rating-box {
+    align-items: flex-start;
+  }
+}
